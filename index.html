@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anvy — Cats, Stories & Science</title>
+<title>Catizens of India — Cats, Stories & Science</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Karla:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -290,24 +290,25 @@
 <body>
 
 <nav>
-  <div class="logo">anvy<span>.</span></div>
+  <div class="logo">Catizens of India</div>
   <ul>
-    <li><a href="#bookends">The Bookends</a></li>
-    <li><a href="#brands">The Brands</a></li>
     <li><a href="#library">The Library</a></li>
+    <li><a href="#brands">The Doors</a></li>
     <li><a href="#feeds">Live Feed</a></li>
+    <li><a href="#bookends">The Bookends</a></li>
     <li><a href="#boarding">Boarding</a></li>
   </ul>
 </nav>
 
 <header class="hero">
   <div class="hero-bg" aria-hidden="true"><span class="paw">ᨐ</span><span class="paw">ᨐ</span></div>
-  <span class="eyebrow">Feline Nutritionist (Cert.FN, in progress) · Hyderabad</span>
-  <h1>Two cats changed my life.<br>Now I'm building <em>India's<br>cat-care universe</em> <span class="clay">around them.</span></h1>
-  <p class="lede">I'm Anvy — a brand strategist by day, feline nutrition educator and community builder always. Everything here started with two special-needs cats and a refusal to accept bad information about how to care for them.</p>
+  <span class="eyebrow">The Ultimate Cat Mom Hub</span>
+  <h1>Welcome to <em>Catizens of India</em> <span class="clay">— India's one of its kind feline community.</span></h1>
+  <p class="lede" style="font-weight:700;margin-top:1rem;margin-bottom:0;color:var(--olive)">Built by cat parents, for cat parents.</p>
+  <p class="lede">Hi there! I'm Anusha. What started as a journey to become a better cat mom to my two special-needs cats soon evolved into a platform with thoughtful recommendations and a community that truly understands life with cats.</p>
   <div class="cta-row">
-    <a class="btn btn-solid" href="#brands">Explore the brands</a>
-    <a class="btn btn-line" href="#bookends">Meet the bookends</a>
+    <a class="btn btn-solid" href="#brands">Explore More Resources</a>
+    <a class="btn btn-line" href="#bookends">Meet The Catizens Who Started It All</a>
   </div>
 </header>
 
@@ -323,6 +324,86 @@
     <span>Science-backed. Vet-respectful. Myth-free.</span><b>CATS IN THIS ECONOMY</b>
   </div>
 </div>
+
+<div class="library-section" id="library">
+  <div class="library-inner">
+    <div class="reveal">
+      <span class="eyebrow">The Library of Meows</span>
+      <h2>India's first library of <em>cat parent stories.</em></h2>
+      <p>Each spine on this shelf is a real story from a real cat parent. Tap a spine to pull it off the shelf. The library grows one submission at a time.</p>
+    </div>
+    <div class="shelf reveal" role="list">
+      <button class="spine s1" data-story="yookie" role="listitem">She took a U-turn. So did Yookie's whole life.</button>
+      <button class="spine s2" data-story="midnight" role="listitem">At 11.30 PM, under a parked car, a kitten decided I was his human forever...</button>
+      <button class="spine empty" data-story="submit" role="listitem">Your cat's story — this spine is waiting</button>
+      <button class="spine s3 future" data-story="soon" role="listitem">Coming soon</button>
+      <button class="spine s4 future" data-story="soon" role="listitem">Coming soon</button>
+      <button class="spine s5 future" data-story="soon" role="listitem">Coming soon</button>
+    </div>
+    <div class="story-view" id="story-view">
+      <div id="story-content"></div>
+    </div>
+  </div>
+</div>
+
+<section id="brands">
+  <div class="section-head reveal">
+    <span class="eyebrow">Two Doors, One Origin</span>
+    <h2>Education builds trust. Stories build community. <em>Together they build something bigger.</em></h2>
+  </div>
+  <div class="brands">
+    <article class="brand-card catizens reveal">
+      <span class="handle">@catizensofindia</span>
+      <h3>Catizens of India</h3>
+      <p class="mission">"Behind every cat story is a human worth celebrating — building India's first library of meows, documenting the quiet cultural moment where cats became family, and the humans who made that happen."</p>
+      <p class="meta">India's first library of cat stories and the Hoomans behind them.</p>
+      <a class="follow" href="https://instagram.com/catizensofindia" target="_blank" rel="noopener">Follow on Instagram →</a>
+    </article>
+    <article class="brand-card economy reveal">
+      <span class="handle">@catsinthiseconomy</span>
+      <h3>Cats in This Economy</h3>
+      <p class="mission">"To educate Indian cat parents through honest, science-backed information — busting myths and misinformation around cat care, and making raising a healthy, happy cat easy and accessible."</p>
+      <p class="meta">A creator space to help cat parents access evidence backed nutrition and cat parenting tips.</p>
+      <a class="follow" href="https://instagram.com/catsinthiseconomy" target="_blank" rel="noopener">Follow on Instagram →</a>
+    </article>
+  </div>
+</section>
+
+<section id="feeds">
+  <div class="section-head reveal">
+    <span class="eyebrow">Live from Instagram</span>
+    <h2>The latest from <em>both worlds.</em></h2>
+    <p>These grids are wired for the Instagram Graph API — once connected, they refresh automatically with the most recent posts from each account.</p>
+  </div>
+
+  <div class="feed-wrap reveal">
+    <div class="feed-label">
+      <h4>@catizensofindia</h4>
+      <small>Stories · Community</small>
+    </div>
+    <div class="feed" id="feed-catizens">
+      <div class="tile">She took a U-turn. So did Yookie's whole life.</div>
+      <div class="tile">Submit your cat's story — open call</div>
+      <div class="tile">The clinic cat who chose her humans</div>
+      <div class="tile">Two years off kibble: Yookie's detox</div>
+    </div>
+    <p class="feed-note">Placeholder tiles — replaced by live posts once the API is connected.</p>
+  </div>
+
+  <div class="feed-wrap reveal">
+    <div class="feed-label">
+      <h4>@catsinthiseconomy</h4>
+      <small>Nutrition · Education</small>
+    </div>
+    <div class="feed" id="feed-economy">
+      <div class="tile">Why "grain-free" isn't the flex you think it is</div>
+      <div class="tile">Reading a cat food label in 60 seconds</div>
+      <div class="tile">Toothless's renal diet: what actually changed</div>
+      <div class="tile">Hydration myths Indian cat parents believe</div>
+    </div>
+    <p class="feed-note">Placeholder tiles — replaced by live posts once the API is connected.</p>
+  </div>
+</section>
 
 <section id="bookends">
   <div class="section-head reveal">
@@ -364,91 +445,11 @@
   </div>
 </section>
 
-<section id="brands">
-  <div class="section-head reveal">
-    <span class="eyebrow">Two brands, one origin</span>
-    <h2>Education builds trust. Stories build community. <em>Together they build something bigger.</em></h2>
-  </div>
-  <div class="brands">
-    <article class="brand-card economy reveal">
-      <span class="handle">@catsinthiseconomy</span>
-      <h3>Cats in This Economy</h3>
-      <p class="mission">"To educate Indian cat parents through honest, science-backed information — busting myths and misinformation around cat care, and making raising a healthy, happy cat easy and accessible."</p>
-      <p class="meta">First-person feline nutrition education, grounded in formal training (CASI Cert.FN) and lived experience with special-needs cats. Expanding to YouTube — leading with Toothless's story.</p>
-      <a class="follow" href="https://instagram.com/catsinthiseconomy" target="_blank" rel="noopener">Follow on Instagram →</a>
-    </article>
-    <article class="brand-card catizens reveal">
-      <span class="handle">@catizensofindia</span>
-      <h3>Catizens of India</h3>
-      <p class="mission">"Behind every cat story is a human worth celebrating — building India's first library of meows, documenting the quiet cultural moment where cats became family, and the humans who made that happen."</p>
-      <p class="meta">India's first library of cat parent stories, Humans-of-Bombay style. Community first, identity second, club third. The first story is already on the shelf.</p>
-      <a class="follow" href="https://instagram.com/catizensofindia" target="_blank" rel="noopener">Follow on Instagram →</a>
-    </article>
-  </div>
-</section>
-
-<div class="library-section" id="library">
-  <div class="library-inner">
-    <div class="reveal">
-      <span class="eyebrow">The Library of Meows</span>
-      <h2>India's first library of <em>cat parent stories.</em></h2>
-      <p>Each spine on this shelf is a real story from a real cat parent. Tap a spine to pull it off the shelf. The library grows one submission at a time.</p>
-    </div>
-    <div class="shelf reveal" role="list">
-      <button class="spine s1" data-story="yookie" role="listitem">She took a U-turn. So did Yookie's whole life.</button>
-      <button class="spine empty" data-story="submit" role="listitem">Your cat's story — this spine is waiting</button>
-      <button class="spine s2 future" data-story="soon" role="listitem">Coming soon</button>
-      <button class="spine s3 future" data-story="soon" role="listitem">Coming soon</button>
-      <button class="spine s4 future" data-story="soon" role="listitem">Coming soon</button>
-      <button class="spine s5 future" data-story="soon" role="listitem">Coming soon</button>
-    </div>
-    <div class="story-view" id="story-view">
-      <div id="story-content"></div>
-    </div>
-  </div>
-</div>
-
-<section id="feeds">
-  <div class="section-head reveal">
-    <span class="eyebrow">Live from Instagram</span>
-    <h2>The latest from <em>both worlds.</em></h2>
-    <p>These grids are wired for the Instagram Graph API — once connected, they refresh automatically with the most recent posts from each account.</p>
-  </div>
-
-  <div class="feed-wrap reveal">
-    <div class="feed-label">
-      <h4>@catsinthiseconomy</h4>
-      <small>Nutrition · Education</small>
-    </div>
-    <div class="feed" id="feed-economy">
-      <div class="tile">Why "grain-free" isn't the flex you think it is</div>
-      <div class="tile">Reading a cat food label in 60 seconds</div>
-      <div class="tile">Toothless's renal diet: what actually changed</div>
-      <div class="tile">Hydration myths Indian cat parents believe</div>
-    </div>
-    <p class="feed-note">Placeholder tiles — replaced by live posts once the API is connected.</p>
-  </div>
-
-  <div class="feed-wrap reveal">
-    <div class="feed-label">
-      <h4>@catizensofindia</h4>
-      <small>Stories · Community</small>
-    </div>
-    <div class="feed" id="feed-catizens">
-      <div class="tile">She took a U-turn. So did Yookie's whole life.</div>
-      <div class="tile">Submit your cat's story — open call</div>
-      <div class="tile">The clinic cat who chose her humans</div>
-      <div class="tile">Two years off kibble: Yookie's detox</div>
-    </div>
-    <p class="feed-note">Placeholder tiles — replaced by live posts once the API is connected.</p>
-  </div>
-</section>
-
 <section>
   <div class="boarding reveal" id="boarding">
     <div>
       <span class="eyebrow">Someday, Kondapur</span>
-      <h2>A boarding space built like I'd want for my own two.</h2>
+      <h2>BnB For Cats — <em>a boarding space built like I'd want for my own two.</em></h2>
       <p>The long-term dream: a premium cat boarding experience in Hyderabad designed for IT professionals who travel — run by someone with formal nutrition training, CKD management experience, and a blind cat's seal of approval on every room layout.</p>
     </div>
     <div class="soon">Coming<br>when it's ready.<br><span style="font-size:.9rem;opacity:.7">ᨐ ᨐ</span></div>
@@ -473,19 +474,28 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 /* ---------- library spines ---------- */
 const stories = {
   yookie:{
-    pull:"“She took a U-turn. So did Yookie's whole life.”",
+    pull:"“She took a U-turn. So did Yookie’s whole life.”",
     by:"Story Nº 001 · Submitted by Sukriti & Salil, founders of Happy Purring",
-    body:"After losing their rescue dog, grief led Sukriti and Salil to a physiotherapy clinic — where a sassy outdoor cat named Yookie was waiting. One U-turn changed everything: harness training in 2024, a two-year kibble detox, and a cat who now runs the household. The first story in the library, and exactly the kind it was built for."
+    body:"After losing their rescue dog, grief led Sukriti and Salil to a physiotherapy clinic — where a sassy outdoor cat named Yookie was waiting. One U-turn changed everything: harness training in 2024, a two-year kibble detox, and a cat who now runs the household. The first story in the library, and exactly the kind it was built for.",
+    igLink:"https://www.instagram.com/catizensofindia/"
+  },
+  midnight:{
+    pull:"“At 11.30 PM, under a parked car, a kitten decided I was his human forever...”",
+    by:"Story Nº 002 · @catizensofindia",
+    body:"Some cats choose their humans. This one did it at 11.30 PM, under a parked car, in the dark. Read the full story on Instagram.",
+    igLink:"https://www.instagram.com/catizensofindia/"
   },
   submit:{
     pull:"“This spine is reserved for your cat.”",
     by:"Open call · The library grows one story at a time",
-    body:"Every cat in India has a human with a story worth telling. DM @catizensofindia to submit yours — how they found you, what they changed, who they made you become."
+    body:"Every cat in India has a human with a story worth telling. DM @catizensofindia to submit yours — how they found you, what they changed, who they made you become.",
+    igLink:"https://www.instagram.com/catizensofindia/"
   },
   soon:{
     pull:"“Still being written.”",
     by:"Coming soon",
-    body:"More stories are on their way to the shelf. Follow @catizensofindia to catch each one as it's published."
+    body:"More stories are on their way to the shelf. Follow @catizensofindia to catch each one as it’s published.",
+    igLink:"https://www.instagram.com/catizensofindia/"
   }
 };
 const view = document.getElementById('story-view');
@@ -493,7 +503,8 @@ const content = document.getElementById('story-content');
 document.querySelectorAll('.spine').forEach(sp=>{
   sp.addEventListener('click',()=>{
     const s = stories[sp.dataset.story];
-    content.innerHTML = `<div class="pull">${s.pull}</div><div class="by">${s.by}</div><p class="body-text">${s.body}</p>`;
+    const linkHtml = s.igLink ? `<a href="${s.igLink}" target="_blank" rel="noopener" style="display:inline-block;margin-top:1.4rem;font-weight:800;font-size:.9rem;color:var(--gold);border-bottom:2px solid var(--gold);padding-bottom:3px;text-decoration:none;">Read on Instagram →</a>` : '';
+    content.innerHTML = `<div class="pull">${s.pull}</div><div class="by">${s.by}</div><p class="body-text">${s.body}</p>${linkHtml}`;
     view.classList.add('open');
     view.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
