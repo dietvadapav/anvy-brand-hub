@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anvy — Cats, Stories & Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Karla:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --olive:#4a4f33;
+    --olive-deep:#2e3220;
+    --sand:#efe9dc;
+    --paper:#f7f3ea;
+    --clay:#a8552f;
+    --clay-soft:#c97a52;
+    --ink:#26231c;
+    --mist:#8a8a72;
+    --gold:#c9a36a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Karla',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .display{font-family:'Fraunces',serif}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+    font-weight:800;color:var(--clay);
+  }
+  a{color:inherit}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.8,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .hero-bg,.ticker-track{animation:none!important}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.1rem 6vw;
+    background:rgba(247,243,234,.9);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(38,35,28,.08);
+  }
+  nav .logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem}
+  nav .logo span{color:var(--clay)}
+  nav ul{display:flex;gap:2rem;list-style:none}
+  nav ul a{text-decoration:none;font-size:.85rem;font-weight:700;letter-spacing:.04em;opacity:.72;transition:opacity .2s}
+  nav ul a:hover,nav ul a:focus-visible{opacity:1}
+  @media(max-width:680px){nav ul{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:9rem 6vw 7rem;
+    max-width:1240px;margin:0 auto;
+    text-align:left;
+  }
+  .hero-bg{
+    position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  }
+  .hero-bg .paw{
+    position:absolute;font-size:11rem;color:var(--olive);opacity:.05;
+    animation:float 14s ease-in-out infinite;
+  }
+  .hero-bg .paw:nth-child(1){top:8%;right:6%}
+  .hero-bg .paw:nth-child(2){bottom:4%;left:2%;font-size:8rem;animation-delay:-6s}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-26px) rotate(-4deg)}}
+  .hero .eyebrow{display:block;margin-bottom:1.2rem}
+  .hero h1{
+    font-family:'Fraunces',serif;font-weight:300;
+    font-size:clamp(2.8rem,6.4vw,5.2rem);
+    line-height:1.05;letter-spacing:-.02em;
+    max-width:18ch;
+  }
+  .hero h1 em{font-style:italic;color:var(--olive);font-weight:400}
+  .hero h1 .clay{color:var(--clay)}
+  .hero p.lede{margin-top:1.8rem;font-size:1.15rem;max-width:36rem;color:#4d493f}
+  .hero .cta-row{margin-top:2.6rem;display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:.9rem 1.8rem;border-radius:999px;
+    font-weight:800;font-size:.9rem;text-decoration:none;letter-spacing:.02em;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(38,35,28,.16)}
+  .btn:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+  .btn-solid{background:var(--olive);color:var(--paper)}
+  .btn-line{border:1.5px solid var(--olive);color:var(--olive)}
+
+  /* ---------- TICKER ---------- */
+  .ticker{
+    background:var(--olive-deep);color:var(--sand);
+    overflow:hidden;white-space:nowrap;padding:.95rem 0;
+  }
+  .ticker-track{display:inline-block;animation:scroll 40s linear infinite}
+  .ticker span{font-family:'Fraunces',serif;font-style:italic;font-size:1rem;margin:0 2.4rem;opacity:.92}
+  .ticker b{color:var(--gold);font-style:normal;font-family:'Karla';font-size:.68rem;letter-spacing:.22em;vertical-align:middle;font-weight:800}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:6rem 6vw;max-width:1240px;margin:0 auto}
+  .section-head{max-width:48rem;margin-bottom:3.4rem}
+  .section-head h2{
+    font-family:'Fraunces',serif;font-weight:300;
+    font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin-top:.8rem;letter-spacing:-.01em;
+  }
+  .section-head h2 em{font-style:italic;color:var(--olive)}
+  .section-head p{margin-top:1.1rem;color:#4d493f;font-size:1.05rem}
+
+  /* ---------- THE BOOKENDS — cat profile cards ---------- */
+  .bookends-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem}
+  @media(max-width:880px){.bookends-grid{grid-template-columns:1fr}}
+  .cat-card{
+    border-radius:26px;overflow:hidden;position:relative;
+    display:flex;flex-direction:column;
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .cat-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(38,35,28,.18)}
+  .cat-card .photo{
+    aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-style:italic;font-size:1rem;
+    position:relative;
+  }
+  .cat-card .photo small{opacity:.7;font-family:'Karla';font-style:normal;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .cat-card .photo .frame{
+    border:1.5px dashed currentColor;border-radius:16px;
+    padding:1.4rem 2rem;text-align:center;opacity:.75;
+  }
+  .cat-card.toothless .photo{background:linear-gradient(165deg,#5a604040,#2e322015),var(--sand);color:var(--olive)}
+  .cat-card.duchess .photo{background:linear-gradient(165deg,#a8552f26,#7c3c2010),var(--sand);color:var(--clay)}
+  .cat-card .body{padding:2.2rem 2.2rem 2.4rem;display:flex;flex-direction:column;gap:1rem;flex:1}
+  .cat-card.toothless .body{background:var(--olive);color:var(--sand)}
+  .cat-card.duchess .body{background:#f1e4d8;color:var(--ink);border:1.5px solid rgba(168,85,47,.25);border-top:none;border-radius:0 0 26px 26px}
+  .cat-card h3{font-family:'Fraunces',serif;font-weight:500;font-size:2rem;line-height:1.1}
+  .cat-card .role{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;opacity:.75}
+  .cat-card p{font-size:.97rem;line-height:1.65}
+  .cat-card .chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem}
+  .chip{
+    border:1px solid currentColor;border-radius:999px;
+    padding:.32rem .9rem;font-size:.74rem;font-weight:700;letter-spacing:.05em;opacity:.85;
+  }
+
+  /* ---------- BRANDS ---------- */
+  .brands{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem}
+  @media(max-width:880px){.brands{grid-template-columns:1fr}}
+  .brand-card{
+    border-radius:26px;padding:2.8rem 2.6rem;
+    display:flex;flex-direction:column;gap:1.3rem;
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .brand-card:hover{transform:translateY(-5px);box-shadow:0 20px 46px rgba(38,35,28,.15)}
+  .brand-card.economy{background:var(--olive);color:var(--sand)}
+  .brand-card.catizens{background:var(--sand);border:1.5px solid rgba(74,79,51,.25)}
+  .brand-card .handle{font-size:.8rem;font-weight:800;letter-spacing:.1em;opacity:.8}
+  .brand-card h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.9rem;line-height:1.15}
+  .brand-card .mission{
+    font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;line-height:1.6;
+    padding-left:1.2rem;border-left:3px solid var(--clay-soft);
+  }
+  .brand-card .meta{font-size:.92rem;opacity:.88}
+  .brand-card .follow{
+    margin-top:auto;align-self:flex-start;
+    font-weight:800;font-size:.9rem;text-decoration:none;
+    border-bottom:2.5px solid var(--clay-soft);padding-bottom:3px;
+    transition:opacity .2s;
+  }
+  .brand-card .follow:hover{opacity:.7}
+
+  /* ---------- THE LIBRARY ---------- */
+  .library-section{background:var(--olive-deep);max-width:none;padding:0}
+  .library-inner{max-width:1240px;margin:0 auto;padding:6.5rem 6vw;color:var(--sand)}
+  .library-inner .eyebrow{color:var(--gold)}
+  .library-inner h2{
+    font-family:'Fraunces',serif;font-weight:300;
+    font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin-top:.8rem;
+  }
+  .library-inner h2 em{font-style:italic;color:var(--gold)}
+  .library-inner > p{margin-top:1.1rem;opacity:.85;max-width:42rem}
+  .shelf{
+    margin-top:3.6rem;
+    display:flex;gap:1rem;align-items:flex-end;
+    overflow-x:auto;padding-bottom:1.6rem;
+    border-bottom:3px solid rgba(239,233,220,.25);
+    scrollbar-width:thin;
+  }
+  .spine{
+    flex:0 0 auto;
+    min-height:300px;width:74px;
+    border-radius:8px 8px 0 0;
+    writing-mode:vertical-rl;
+    display:flex;align-items:center;justify-content:center;
+    padding:1.3rem .5rem;
+    font-family:'Fraunces',serif;font-size:.95rem;font-style:italic;
+    cursor:pointer;border:none;
+    color:var(--sand);
+    transition:transform .25s ease,width .25s ease,filter .25s ease;
+    text-align:center;line-height:1.3;
+  }
+  .spine:hover,.spine:focus-visible{transform:translateY(-14px);filter:brightness(1.12)}
+  .spine:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .spine.s1{background:#5a6040;height:320px}
+  .spine.s2{background:var(--clay);height:298px}
+  .spine.s3{background:#6e5a3e;height:332px}
+  .spine.s4{background:#46523f;height:288px}
+  .spine.s5{background:#8a4630;height:312px}
+  .spine.empty{
+    background:transparent;border:1.5px dashed rgba(239,233,220,.4);
+    color:rgba(239,233,220,.7);height:300px;
+  }
+  .story-view{
+    margin-top:2.6rem;
+    background:rgba(239,233,220,.06);
+    border:1px solid rgba(239,233,220,.16);
+    border-radius:20px;padding:2.6rem;
+    display:none;
+  }
+  .story-view.open{display:block;animation:fadeUp .5s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .story-view .pull{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:300;
+    font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.3;color:var(--gold);
+  }
+  .story-view .by{margin-top:1.2rem;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.7}
+  .story-view p.body-text{margin-top:1.2rem;opacity:.9;max-width:46rem}
+
+  /* ---------- FEEDS ---------- */
+  .feed-wrap{margin-top:3.2rem}
+  .feed-label{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.5rem}
+  .feed-label h4{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem}
+  .feed-label small{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);font-weight:800}
+  .feed{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+  @media(max-width:680px){.feed{grid-template-columns:repeat(2,1fr)}}
+  .tile{
+    aspect-ratio:1;border-radius:16px;overflow:hidden;position:relative;
+    display:flex;align-items:flex-end;padding:1.1rem;
+    color:var(--paper);font-size:.8rem;font-weight:700;line-height:1.4;
+    background:linear-gradient(160deg,var(--olive),var(--olive-deep));
+    transition:transform .2s ease,box-shadow .2s ease;
+    text-decoration:none;
+  }
+  .tile:nth-child(2){background:linear-gradient(160deg,#7a6a4f,#4f4434)}
+  .tile:nth-child(3){background:linear-gradient(160deg,var(--clay),#7c3c20)}
+  .tile:nth-child(4){background:linear-gradient(160deg,#6c705d,#3b3e2e)}
+  .tile:hover{transform:scale(1.03);box-shadow:0 14px 30px rgba(38,35,28,.2)}
+  .tile::before{content:"ᨐ";position:absolute;top:.8rem;right:1rem;font-size:1.3rem;opacity:.5}
+  .feed-note{margin-top:1rem;font-size:.8rem;color:var(--mist)}
+
+  /* ---------- BOARDING ---------- */
+  .boarding{
+    background:linear-gradient(150deg,var(--olive) 0%,var(--olive-deep) 100%);
+    color:var(--sand);
+    border-radius:30px;padding:4.5rem 3.6rem;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .boarding::after{
+    content:"ᨐ";position:absolute;right:-2rem;top:-3rem;font-size:16rem;opacity:.06;transform:rotate(14deg);
+  }
+  @media(max-width:880px){.boarding{grid-template-columns:1fr;padding:3rem 2rem}}
+  .boarding .eyebrow{color:var(--gold)}
+  .boarding h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.15;margin-top:.8rem}
+  .boarding p{margin-top:1.3rem;opacity:.9;max-width:32rem;font-size:1.02rem}
+  .boarding .soon{
+    font-family:'Fraunces',serif;font-style:italic;font-size:1.4rem;
+    border:1.5px dashed rgba(239,233,220,.45);border-radius:20px;
+    padding:2.4rem;text-align:center;line-height:1.5;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:4rem 6vw;border-top:1px solid rgba(38,35,28,.1);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;
+    max-width:1240px;margin:0 auto;
+  }
+  footer .sig{font-family:'Fraunces',serif;font-style:italic;color:var(--mist);font-size:1.05rem}
+  footer .links{display:flex;gap:1.8rem;font-size:.88rem;font-weight:800}
+  footer .links a{text-decoration:none;opacity:.72;transition:opacity .2s}
+  footer .links a:hover{opacity:1}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">anvy<span>.</span></div>
+  <ul>
+    <li><a href="#bookends">The Bookends</a></li>
+    <li><a href="#brands">The Brands</a></li>
+    <li><a href="#library">The Library</a></li>
+    <li><a href="#feeds">Live Feed</a></li>
+    <li><a href="#boarding">Boarding</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"><span class="paw">ᨐ</span><span class="paw">ᨐ</span></div>
+  <span class="eyebrow">Feline Nutritionist (Cert.FN, in progress) · Hyderabad</span>
+  <h1>Two cats changed my life.<br>Now I'm building <em>India's<br>cat-care universe</em> <span class="clay">around them.</span></h1>
+  <p class="lede">I'm Anvy — a brand strategist by day, feline nutrition educator and community builder always. Everything here started with two special-needs cats and a refusal to accept bad information about how to care for them.</p>
+  <div class="cta-row">
+    <a class="btn btn-solid" href="#brands">Explore the brands</a>
+    <a class="btn btn-line" href="#bookends">Meet the bookends</a>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>She took a U-turn. So did Yookie's whole life.</span><b>CATIZENS OF INDIA</b>
+    <span>Busting the kibble myth, one bowl at a time.</span><b>CATS IN THIS ECONOMY</b>
+    <span>Behind every cat story is a human worth celebrating.</span><b>CATIZENS OF INDIA</b>
+    <span>Science-backed. Vet-respectful. Myth-free.</span><b>CATS IN THIS ECONOMY</b>
+    <span>She took a U-turn. So did Yookie's whole life.</span><b>CATIZENS OF INDIA</b>
+    <span>Busting the kibble myth, one bowl at a time.</span><b>CATS IN THIS ECONOMY</b>
+    <span>Behind every cat story is a human worth celebrating.</span><b>CATIZENS OF INDIA</b>
+    <span>Science-backed. Vet-respectful. Myth-free.</span><b>CATS IN THIS ECONOMY</b>
+  </div>
+</div>
+
+<section id="bookends">
+  <div class="section-head reveal">
+    <span class="eyebrow">The Bookends</span>
+    <h2>Every brand here is held up by <em>two very good cats.</em></h2>
+    <p>They're not mascots. They're the reason. Managing their health is what turned a cat parent into a trained feline nutrition educator.</p>
+  </div>
+  <div class="bookends-grid">
+    <article class="cat-card toothless reveal">
+      <div class="photo">
+        <div class="frame">Photo of Toothless goes here<br><small>Replace with hero shot · 4:3</small></div>
+      </div>
+      <div class="body">
+        <span class="role">Bookend Nº 1 · Quality Inspector</span>
+        <h3>Toothless</h3>
+        <p>Living with chronic kidney disease — and thriving. Toothless's CKD diagnosis is the reason renal nutrition became a personal obsession, not a textbook chapter. Every diet decision, every hydration strategy on @catsinthiseconomy was tested here first.</p>
+        <div class="chips">
+          <span class="chip">CKD warrior</span>
+          <span class="chip">Renal diet pro</span>
+          <span class="chip">Resident critic</span>
+        </div>
+      </div>
+    </article>
+    <article class="cat-card duchess reveal">
+      <div class="photo">
+        <div class="frame">Photo of Duchess goes here<br><small>Replace with hero shot · 4:3</small></div>
+      </div>
+      <div class="body">
+        <span class="role">Bookend Nº 2 · Head of Atmosphere</span>
+        <h3>Duchess</h3>
+        <p>Visually impaired, and navigates the world entirely on her own terms. Duchess is living proof that a blind cat's life can be rich, confident and full — and she's the future quality benchmark for every room in the boarding space someday.</p>
+        <div class="chips">
+          <span class="chip">Blind &amp; brilliant</span>
+          <span class="chip">Whisker navigation</span>
+          <span class="chip">Royal energy</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="brands">
+  <div class="section-head reveal">
+    <span class="eyebrow">Two brands, one origin</span>
+    <h2>Education builds trust. Stories build community. <em>Together they build something bigger.</em></h2>
+  </div>
+  <div class="brands">
+    <article class="brand-card economy reveal">
+      <span class="handle">@catsinthiseconomy</span>
+      <h3>Cats in This Economy</h3>
+      <p class="mission">"To educate Indian cat parents through honest, science-backed information — busting myths and misinformation around cat care, and making raising a healthy, happy cat easy and accessible."</p>
+      <p class="meta">First-person feline nutrition education, grounded in formal training (CASI Cert.FN) and lived experience with special-needs cats. Expanding to YouTube — leading with Toothless's story.</p>
+      <a class="follow" href="https://instagram.com/catsinthiseconomy" target="_blank" rel="noopener">Follow on Instagram →</a>
+    </article>
+    <article class="brand-card catizens reveal">
+      <span class="handle">@catizensofindia</span>
+      <h3>Catizens of India</h3>
+      <p class="mission">"Behind every cat story is a human worth celebrating — building India's first library of meows, documenting the quiet cultural moment where cats became family, and the humans who made that happen."</p>
+      <p class="meta">India's first library of cat parent stories, Humans-of-Bombay style. Community first, identity second, club third. The first story is already on the shelf.</p>
+      <a class="follow" href="https://instagram.com/catizensofindia" target="_blank" rel="noopener">Follow on Instagram →</a>
+    </article>
+  </div>
+</section>
+
+<div class="library-section" id="library">
+  <div class="library-inner">
+    <div class="reveal">
+      <span class="eyebrow">The Library of Meows</span>
+      <h2>India's first library of <em>cat parent stories.</em></h2>
+      <p>Each spine on this shelf is a real story from a real cat parent. Tap a spine to pull it off the shelf. The library grows one submission at a time.</p>
+    </div>
+    <div class="shelf reveal" role="list">
+      <button class="spine s1" data-story="yookie" role="listitem">She took a U-turn. So did Yookie's whole life.</button>
+      <button class="spine empty" data-story="submit" role="listitem">Your cat's story — this spine is waiting</button>
+      <button class="spine s2 future" data-story="soon" role="listitem">Coming soon</button>
+      <button class="spine s3 future" data-story="soon" role="listitem">Coming soon</button>
+      <button class="spine s4 future" data-story="soon" role="listitem">Coming soon</button>
+      <button class="spine s5 future" data-story="soon" role="listitem">Coming soon</button>
+    </div>
+    <div class="story-view" id="story-view">
+      <div id="story-content"></div>
+    </div>
+  </div>
+</div>
+
+<section id="feeds">
+  <div class="section-head reveal">
+    <span class="eyebrow">Live from Instagram</span>
+    <h2>The latest from <em>both worlds.</em></h2>
+    <p>These grids are wired for the Instagram Graph API — once connected, they refresh automatically with the most recent posts from each account.</p>
+  </div>
+
+  <div class="feed-wrap reveal">
+    <div class="feed-label">
+      <h4>@catsinthiseconomy</h4>
+      <small>Nutrition · Education</small>
+    </div>
+    <div class="feed" id="feed-economy">
+      <div class="tile">Why "grain-free" isn't the flex you think it is</div>
+      <div class="tile">Reading a cat food label in 60 seconds</div>
+      <div class="tile">Toothless's renal diet: what actually changed</div>
+      <div class="tile">Hydration myths Indian cat parents believe</div>
+    </div>
+    <p class="feed-note">Placeholder tiles — replaced by live posts once the API is connected.</p>
+  </div>
+
+  <div class="feed-wrap reveal">
+    <div class="feed-label">
+      <h4>@catizensofindia</h4>
+      <small>Stories · Community</small>
+    </div>
+    <div class="feed" id="feed-catizens">
+      <div class="tile">She took a U-turn. So did Yookie's whole life.</div>
+      <div class="tile">Submit your cat's story — open call</div>
+      <div class="tile">The clinic cat who chose her humans</div>
+      <div class="tile">Two years off kibble: Yookie's detox</div>
+    </div>
+    <p class="feed-note">Placeholder tiles — replaced by live posts once the API is connected.</p>
+  </div>
+</section>
+
+<section>
+  <div class="boarding reveal" id="boarding">
+    <div>
+      <span class="eyebrow">Someday, Kondapur</span>
+      <h2>A boarding space built like I'd want for my own two.</h2>
+      <p>The long-term dream: a premium cat boarding experience in Hyderabad designed for IT professionals who travel — run by someone with formal nutrition training, CKD management experience, and a blind cat's seal of approval on every room layout.</p>
+    </div>
+    <div class="soon">Coming<br>when it's ready.<br><span style="font-size:.9rem;opacity:.7">ᨐ ᨐ</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="sig">Built on the backs of two very good cats.</div>
+  <div class="links">
+    <a href="https://instagram.com/catsinthiseconomy" target="_blank" rel="noopener">@catsinthiseconomy</a>
+    <a href="https://instagram.com/catizensofindia" target="_blank" rel="noopener">@catizensofindia</a>
+  </div>
+</footer>
+
+<script>
+/* ---------- scroll reveal ---------- */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ---------- library spines ---------- */
+const stories = {
+  yookie:{
+    pull:"“She took a U-turn. So did Yookie's whole life.”",
+    by:"Story Nº 001 · Submitted by Sukriti & Salil, founders of Happy Purring",
+    body:"After losing their rescue dog, grief led Sukriti and Salil to a physiotherapy clinic — where a sassy outdoor cat named Yookie was waiting. One U-turn changed everything: harness training in 2024, a two-year kibble detox, and a cat who now runs the household. The first story in the library, and exactly the kind it was built for."
+  },
+  submit:{
+    pull:"“This spine is reserved for your cat.”",
+    by:"Open call · The library grows one story at a time",
+    body:"Every cat in India has a human with a story worth telling. DM @catizensofindia to submit yours — how they found you, what they changed, who they made you become."
+  },
+  soon:{
+    pull:"“Still being written.”",
+    by:"Coming soon",
+    body:"More stories are on their way to the shelf. Follow @catizensofindia to catch each one as it's published."
+  }
+};
+const view = document.getElementById('story-view');
+const content = document.getElementById('story-content');
+document.querySelectorAll('.spine').forEach(sp=>{
+  sp.addEventListener('click',()=>{
+    const s = stories[sp.dataset.story];
+    content.innerHTML = `<div class="pull">${s.pull}</div><div class="by">${s.by}</div><p class="body-text">${s.body}</p>`;
+    view.classList.add('open');
+    view.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+});
+
+/* ============================================================
+   INSTAGRAM GRAPH API — LIVE FEED HOOKUP (for your developer)
+   ============================================================
+   1. Get a long-lived access token per account.
+   2. Call loadFeed() for each grid below.
+   ============================================================ */
+async function loadFeed(token, mountId){
+  try{
+    const res = await fetch(`https://graph.instagram.com/me/media?fields=id,caption,media_url,permalink,media_type,thumbnail_url&access_token=${token}&limit=4`);
+    const data = await res.json();
+    if(!data.data) return;
+    const mount = document.getElementById(mountId);
+    mount.innerHTML = data.data.map(p=>{
+      const img = p.media_type==='VIDEO' ? p.thumbnail_url : p.media_url;
+      const cap = (p.caption||'').slice(0,70);
+      return `<a class="tile" href="${p.permalink}" target="_blank" rel="noopener" style="background-image:url('${img}');background-size:cover;background-position:center">${cap}</a>`;
+    }).join('');
+  }catch(e){ console.warn('Feed load failed:', e); }
+}
+// Once you have tokens:
+// loadFeed('ECONOMY_ACCOUNT_TOKEN', 'feed-economy');
+// loadFeed('CATIZENS_ACCOUNT_TOKEN', 'feed-catizens');
+</script>
+
+</body>
+</html>
